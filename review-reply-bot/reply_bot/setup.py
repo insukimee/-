@@ -38,12 +38,15 @@ def run_setup(page, cfg: dict, name: str, url: str | None, config_path: Path):
     pcfg = cfg.setdefault("platforms", {}).get(name, {})
     url = url or pcfg.get("reviews_url")
     if not url or url == "TODO":
-        url = input("리뷰 관리 화면 주소(URL)를 붙여 넣으세요: ").strip()
-    page.goto(DEMO_PAGE if url == "demo" else url)
+        url = input("리뷰 관리 화면 주소(URL)를 붙여 넣으세요 (모르면 그냥 Enter): ").strip()
+    if url:
+        page.goto(DEMO_PAGE if url == "demo" else url)
 
-    print("\n브라우저에서 로그인하고, 리뷰 목록이 보이는 화면까지 이동하세요.")
+    print("\n크롬 창에서 로그인하고, 리뷰 목록이 보이는 화면까지 이동하세요.")
     print("답글이 없는 리뷰와 답글이 있는 리뷰가 함께 보이면 가장 좋습니다.")
-    input("준비되면 Enter를 누르세요...")
+    input("준비되면 이 검은 창을 클릭하고 Enter를 누르세요...")
+    if url != "demo":
+        url = page.url  # 사용자가 실제로 이동한 리뷰 화면 주소를 저장
 
     selectors: dict[str, str] = {"review_id_attr": ""}
     item_sel = None
