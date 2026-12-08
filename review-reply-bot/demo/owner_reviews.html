@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>[데모] 사장님 리뷰 관리</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px; background: #f6f7f9; color: #222; }
+  h1 { font-size: 20px; }
+  .notice { background: #fff3cd; padding: 8px 12px; border-radius: 6px; font-size: 13px; }
+  .review { background: #fff; border-radius: 8px; padding: 14px 16px; margin: 12px 0; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .meta { display: flex; gap: 10px; align-items: center; font-size: 14px; }
+  .author { font-weight: 600; }
+  .rating { color: #f5a623; }
+  .text { margin: 8px 0; line-height: 1.5; }
+  .owner-reply { background: #eef5ff; border-left: 3px solid #3b82f6; padding: 8px 10px; font-size: 14px; white-space: pre-wrap; }
+  .owner-reply::before { content: "사장님 답글  "; font-weight: 600; }
+  textarea { width: 100%; min-height: 80px; box-sizing: border-box; margin-top: 8px; }
+  button { margin-top: 6px; padding: 6px 12px; cursor: pointer; }
+  #reset { float: right; }
+</style>
+</head>
+<body>
+<h1>[데모] 행복한 국밥집 · 리뷰 관리 <button id="reset">초기화</button></h1>
+<p class="notice">테스트용 가짜 사장님 페이지입니다. 실제 플랫폼과 연결되어 있지 않으며, 등록한 답글은 이 브라우저에만 저장됩니다.</p>
+<div id="list"></div>
+<script>
+const REVIEWS = [
+  { id: "r1001", author: "김**", rating: 5, text: "국물이 진하고 깔끔해요. 김치도 맛있어서 또 올게요!" },
+  { id: "r1002", author: "lee***", rating: 4, text: "맛은 좋은데 점심시간엔 웨이팅이 좀 길었어요." },
+  { id: "r1003", author: "박**", rating: 2, text: "고기가 좀 질겼고 직원분이 바빠 보여서 주문이 늦게 들어갔어요." },
+  { id: "r1004", author: "foodie88", rating: 5, text: "혼밥하기 편하고 양도 넉넉합니다." },
+  { id: "r1005", author: "최**", rating: 1, text: "배달 왔는데 국물이 다 식어 있었어요. 실망입니다." },
+  { id: "r1006", author: "정**", rating: 3, text: "무난했어요.", reply: "방문해 주셔서 감사합니다! 다음엔 더 만족하실 수 있도록 노력하겠습니다." },
+];
+const KEY = "demo_owner_replies";
+const saved = () => JSON.parse(localStorage.getItem(KEY) || "{}");
+
+function render() {
+  const replies = saved();
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  for (const r of REVIEWS) {
+    const reply = replies[r.id] || r.reply;
+    const el = document.createElement("div");
+    el.className = "review";
+    el.dataset.id = r.id;
+    el.innerHTML = `
+      <div class="meta"><span class="author"></span><span class="rating">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</span></div>
+      <p class="text"></p>`;
+    el.querySelector(".author").textContent = r.author;
+    el.querySelector(".text").textContent = r.text;
+    if (reply) {
+      const d = document.createElement("div");
+      d.className = "owner-reply";
+      d.textContent = reply;
+      el.appendChild(d);
+    } else {
+      const btn = document.createElement("button");
+      btn.className = "reply-btn";
+      btn.textContent = "답글 쓰기";
+      btn.onclick = () => {
+        btn.remove();
+        const ta = document.createElement("textarea");
+        ta.placeholder = "답글을 입력하세요";
+        const submit = document.createElement("button");
+        submit.className = "submit-btn";
+        submit.textContent = "등록";
+        submit.onclick = () => {
+          if (!ta.value.trim()) return alert("답글을 입력하세요");
+          const all = saved(); all[r.id] = ta.value.trim();
+          localStorage.setItem(KEY, JSON.stringify(all));
+          render();
+        };
+        el.append(ta, submit);
+      };
+      el.appendChild(btn);
+    }
+    list.appendChild(el);
+  }
+}
+document.getElementById("reset").onclick = () => { localStorage.removeItem(KEY); render(); };
+render();
+</script>
+</body>
+</html>

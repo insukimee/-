@@ -1,0 +1,57 @@
+# 리뷰 답글 도우미 설정 (테스트 버전)
+# 이 파일을 config.yaml 로 복사해서 수정하세요.
+
+store:
+  name: "행복한 국밥집"          # 답글에 들어갈 매장 이름
+  signature: "사장 올림"          # 답글 끝 서명 (비우면 생략)
+  tone: "친근하고 정중하게"       # AI 답글 톤
+
+browser:
+  # 방법 1) 이미 켜 둔 브라우저에 연결 (어사이드 등 크롬 계열 브라우저)
+  #   브라우저를 원격 디버깅 포트와 함께 실행한 뒤 주소를 적으세요.
+  #   예: chrome.exe --remote-debugging-port=9222
+  cdp_url: ""                    # 예: "http://127.0.0.1:9222"
+
+  # 방법 2) 프로그램이 직접 크롬을 띄움 (로그인 상태는 아래 폴더에 저장됨)
+  profile_dir: "./browser-profile"
+  executable_path: ""            # 비우면 Playwright 기본 크로미움 사용
+  headless: false
+
+reply:
+  use_ai: true                   # true: Claude로 초안 작성 / false: 템플릿 사용
+  model: "claude-opus-5-5"
+  delay_seconds: [3, 7]          # 답글 등록 사이 대기 (최소, 최대)
+  max_per_run: 20                # 한 번 실행에 처리할 최대 리뷰 수
+
+# 사용할 플랫폼 이름 (아래 platforms 중 하나)
+platform: demo
+
+platforms:
+  # 로컬 테스트용 가짜 사장님 페이지 (demo/owner_reviews.html)
+  demo:
+    reviews_url: "demo"          # "demo" 는 내장 데모 페이지를 뜻함
+    selectors:
+      review_item: ".review"
+      review_id_attr: "data-id"  # 리뷰 고유번호가 들어 있는 속성
+      author: ".author"
+      rating: ".rating"          # 텍스트 안의 숫자 또는 ★ 개수로 별점 인식
+      text: ".text"
+      existing_reply: ".owner-reply"   # 이미 답글이 있으면 건너뜀
+      open_reply_button: "button.reply-btn"
+      reply_textarea: "textarea"
+      submit_button: "button.submit-btn"
+
+  # 실제 플랫폼은 화면 구조가 자주 바뀌므로 선택자를 직접 확인해서 채워야 합니다.
+  # (크롬에서 F12 → 요소 우클릭 → Copy selector)
+  naver_smartplace:
+    reviews_url: "https://new.smartplace.naver.com/"   # 본인 매장 리뷰 관리 페이지 주소로 변경
+    selectors:
+      review_item: "TODO"
+      review_id_attr: ""         # 비우면 작성자+내용으로 고유값 생성
+      author: "TODO"
+      rating: "TODO"
+      text: "TODO"
+      existing_reply: "TODO"
+      open_reply_button: "TODO"
+      reply_textarea: "TODO"
+      submit_button: "TODO"
