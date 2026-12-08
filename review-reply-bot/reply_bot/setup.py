@@ -58,6 +58,10 @@ def run_setup(page, cfg: dict, name: str, url: str | None, config_path: Path):
                 print("  → 건너뜀")
                 break
             sel = res["selector"]
+            dup = [k for k, v in selectors.items() if v == sel and k != "review_id_attr"]
+            if dup:
+                print(f"  ! 앞 단계({dup[0]})와 같은 곳이 선택됐습니다. 다시 클릭해 주세요.")
+                continue
             if mode == "item":
                 item_sel = sel
                 print(f"  → {sel}  (화면에서 리뷰 {res['count']}건 인식)")

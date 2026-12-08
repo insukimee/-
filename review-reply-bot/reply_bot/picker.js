@@ -83,7 +83,7 @@
 
   let state = null; // { mode, itemSel, optional }
   window.__pickerStart = (title, desc, mode, itemSel, optional) => {
-    state = { mode, itemSel, optional };
+    state = { mode, itemSel, optional, startedAt: Date.now() };
     window.__pick = null;
     panel.querySelector("#__pk_title").textContent = title;
     panel.querySelector("#__pk_desc").textContent = desc;
@@ -103,6 +103,7 @@
     if (!state || panel.contains(e.target)) return;
     e.preventDefault();
     e.stopPropagation();
+    if (Date.now() - state.startedAt < 700) return; // 앞 단계 더블클릭이 넘어온 것
     const el = e.target;
     if (state.mode === "item") {
       const r = itemSelector(el);
