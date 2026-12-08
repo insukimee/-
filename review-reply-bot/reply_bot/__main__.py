@@ -4,6 +4,7 @@
   python -m reply_bot                 # 답글 초안 확인 후 승인한 것만 등록
   python -m reply_bot --dry-run       # 초안만 보고 등록하지 않음
   python -m reply_bot --export log.csv  # 처리 기록 CSV로 저장
+  python -m reply_bot --setup naver     # 화면을 클릭해서 플랫폼 설정 만들기
 """
 from __future__ import annotations
 
@@ -18,6 +19,7 @@ import yaml
 
 from .drafter import Drafter
 from .platform import SelectorPlatform, open_browser
+from .setup import run_setup
 from .store import Store
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -61,6 +63,8 @@ def main(argv=None):
     ap.add_argument("--yes-all", action="store_true",
                     help="(데모 전용) 모든 초안을 자동 승인. 실제 플랫폼에서는 사용 불가")
     ap.add_argument("--export", metavar="CSV", help="처리 기록을 CSV로 내보내고 종료")
+    ap.add_argument("--setup", metavar="이름", help="리뷰 화면을 클릭해서 플랫폼 설정을 만들고 저장")
+    ap.add_argument("--url", help="--setup 과 함께: 리뷰 관리 화면 주소")
     args = ap.parse_args(argv)
 
     os.chdir(ROOT)
@@ -70,6 +74,12 @@ def main(argv=None):
     if args.export:
         n = store.export_csv(args.export)
         print(f"{n}건을 {args.export} 로 저장했습니다.")
+        return
+
+    if args.setup:
+        config_path = Path(args.config) if args.config else ROOT / "config.yaml"
+        with open_browser(cfg.get("browser", {})) as page:
+            run_setup(page, cfg, args.setup, args.url, config_path)
         return
 
     name = args.platform or cfg.get("platform", "demo")

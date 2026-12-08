@@ -7,15 +7,13 @@ store:
   tone: "친근하고 정중하게"       # AI 답글 톤
 
 browser:
-  # 방법 1) 이미 켜 둔 브라우저에 연결 (어사이드 등 크롬 계열 브라우저)
-  #   브라우저를 원격 디버깅 포트와 함께 실행한 뒤 주소를 적으세요.
-  #   예: chrome.exe --remote-debugging-port=9222
-  cdp_url: ""                    # 예: "http://127.0.0.1:9222"
-
-  # 방법 2) 프로그램이 직접 크롬을 띄움 (로그인 상태는 아래 폴더에 저장됨)
+  # 프로그램이 직접 크롬을 띄웁니다. 로그인 상태는 아래 폴더에 저장되어 다음 실행 때 유지됩니다.
   profile_dir: "./browser-profile"
   executable_path: ""            # 비우면 Playwright 기본 크로미움 사용
   headless: false
+  # (고급) 이미 켜 둔 크롬에 연결하려면: chrome.exe --remote-debugging-port=9222 로 실행 후
+  # cdp_url: "http://127.0.0.1:9222"
+  cdp_url: ""
 
 reply:
   use_ai: true                   # true: Claude로 초안 작성 / false: 템플릿 사용
@@ -41,8 +39,9 @@ platforms:
       reply_textarea: "textarea"
       submit_button: "button.submit-btn"
 
-  # 실제 플랫폼은 화면 구조가 자주 바뀌므로 선택자를 직접 확인해서 채워야 합니다.
-  # (크롬에서 F12 → 요소 우클릭 → Copy selector)
+  # 실제 플랫폼은 설정 도우미로 만드는 것이 가장 쉽습니다:
+  #   python -m reply_bot --setup naver_smartplace
+  # (직접 채우려면 크롬에서 F12 → 요소 우클릭 → Copy selector)
   naver_smartplace:
     reviews_url: "https://new.smartplace.naver.com/"   # 본인 매장 리뷰 관리 페이지 주소로 변경
     selectors:

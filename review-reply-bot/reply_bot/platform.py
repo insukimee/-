@@ -17,7 +17,7 @@ DEMO_PAGE = (Path(__file__).resolve().parent.parent / "demo" / "owner_reviews.ht
 
 @contextmanager
 def open_browser(cfg: dict):
-    """cdp_url 이 있으면 이미 켜진 브라우저(어사이드 등)에 연결, 없으면 직접 실행."""
+    """cdp_url 이 있으면 이미 켜 둔 크롬에 연결, 없으면 직접 실행."""
     with sync_playwright() as p:
         cdp_url = (cfg.get("cdp_url") or "").strip()
         if cdp_url:
@@ -112,9 +112,11 @@ class SelectorPlatform:
         if item is None or not item.count():
             print("  ! 화면에서 리뷰를 찾지 못했습니다.")
             return False
-        btn = item.locator(self.s["open_reply_button"])
-        if btn.count():
-            btn.first.click()
+        if self.s.get("open_reply_button"):
+            btn = item.locator(self.s["open_reply_button"])
+            if btn.count():
+                btn.first.click()
+                page.wait_for_timeout(500)
         item.locator(self.s["reply_textarea"]).first.fill(reply)
         item.locator(self.s["submit_button"]).first.click()
         page.wait_for_timeout(1500)
