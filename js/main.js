@@ -3,6 +3,33 @@
 
   try{var _l=(document.documentElement.lang||'').slice(0,2); if(_l==='ja'||_l==='ko') localStorage.setItem('mi_lang',_l);}catch(_){}
 
+  // Liquid-glass refraction is desktop Chromium only. The filter lives in the
+  // shared template; pages generated before that still get it from here.
+  (function mountLiquidGlass() {
+    if (!document.getElementById('liquid-refraction')) {
+      var holder = document.createElement('div');
+      holder.innerHTML = '<svg class="liquid-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0"><filter id="liquid-refraction" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.015 0.025" numOctaves="2" seed="4" result="noise"></feTurbulence><feGaussianBlur in="noise" stdDeviation="1.2" result="soft"></feGaussianBlur><feDisplacementMap in="SourceGraphic" in2="soft" scale="5" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter></svg>';
+      if (holder.firstChild) document.body.insertBefore(holder.firstChild, document.body.firstChild);
+    }
+    var wide = window.matchMedia('(min-width: 900px)');
+    var reduceT = window.matchMedia('(prefers-reduced-transparency: reduce)');
+    function applyRefraction() {
+      var blurOk = window.CSS && CSS.supports && (CSS.supports('backdrop-filter', 'blur(8px)') || CSS.supports('-webkit-backdrop-filter', 'blur(8px)'));
+      var ua = navigator.userAgent || '';
+      var chromium = /Chrome|Chromium|Edg\//.test(ua) && !/OPR\//.test(ua) && !/Firefox/.test(ua) && !/iPhone|iPad|iPod/.test(ua);
+      if (wide.matches && blurOk && chromium && !reduceT.matches) {
+        document.documentElement.classList.add('liquid-refract');
+      } else {
+        document.documentElement.classList.remove('liquid-refract');
+      }
+    }
+    applyRefraction();
+    if (wide.addEventListener) {
+      wide.addEventListener('change', applyRefraction);
+      reduceT.addEventListener('change', applyRefraction);
+    }
+  })();
+
   // ── Hamburger / Mobile Nav ─────────────────────────────────────────────────
   const hamburger = document.getElementById('hamburger-btn');
   const mobileNav = document.getElementById('mobile-nav');
