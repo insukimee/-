@@ -186,6 +186,17 @@ def head(lang, title, desc, slug, other_slug):
 </head>"""
 
 
+# Desktop Chromium refraction filter. css/style.css applies it on the hero
+# plate when html.liquid-refract is set. English only: this markup is copied into ja pages.
+LIQUID_SVG = """  <svg class="liquid-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0">
+    <filter id="liquid-refraction" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015 0.025" numOctaves="2" seed="4" result="noise"/>
+      <feGaussianBlur in="noise" stdDeviation="1.2" result="soft"/>
+      <feDisplacementMap in="SourceGraphic" in2="soft" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>"""
+
+
 def header_nav(lang, active, other_slug):
     sw_text, sw_aria = LANG_SWITCH[lang]
     other = OTHER[lang]
@@ -197,6 +208,7 @@ def header_nav(lang, active, other_slug):
         cls = ' class="active"' if href == active else ""
         items += f'    <a href="{href}"{cls}><span class="nav-icon">{icon}</span> {label}</a>\n'
     return f"""<body{BODY_CLASS[lang]}>
+{LIQUID_SVG}
   <header class="header">
     <button class="hamburger" id="hamburger-btn" aria-label="{HAMBURGER_LABEL[lang]}">
       <span></span><span></span><span></span>
@@ -306,6 +318,9 @@ def comments(lang, identifier, url):
 # itself is translated — a single Korean string would otherwise be copied
 # onto the Japanese page. Do not re-run main() just to refresh one label;
 # daily news is edited into the HTML and a full regenerate wipes it.
+# Those blocks should keep class "insight-card" or the inline marker
+# `border:1px solid var(--border)`. css/style.css paints both as liquid glass,
+# so later news edits inherit the look without rendering this file.
 TICKERS = []
 
 
@@ -1171,7 +1186,7 @@ def render_sw():
              "./manifest.webmanifest", "./manifest.ja.webmanifest"]
     precache = ",\n  ".join(f'"{u}"' for u in shell)
     return f"""/* MarketInsight service worker */
-const CACHE = "mi-cache-v2";
+const CACHE = "mi-cache-v3";
 const SHELL = [
   {precache}
 ];

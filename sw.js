@@ -1,5 +1,5 @@
 /* MarketInsight service worker */
-const CACHE = "mi-cache-v2";
+const CACHE = "mi-cache-v3";
 const SHELL = [
   "./",
   "./ko/index.html",

@@ -10,7 +10,8 @@
   --space-2xl: 56px;
 
   --color-up: #16C784;
-  --color-down: #EA3943;
+  /* Lightened so small loss figures clear ~4.5:1 on the dark glass fill. */
+  --color-down: #FF7A82;
   --accent-gold: #C9A84C;
 
   --bg-primary: #0D0D0D;
@@ -19,10 +20,19 @@
   --bg-card-hover: #1E1E1E;
 
   --text-primary: #E4E4E4;
-  --text-secondary: #9A9A9A;
-  --text-muted: #555555;
+  --text-secondary: #C6C6C6;
+  --text-muted: #8E8E93;
 
   --border-color: #252525;
+  /* Alias used by daily-news cards edited into HTML (border: 1px solid var(--border)). */
+  --border: rgba(255, 255, 255, 0.16);
+
+  --glass-fill: rgba(16, 16, 18, 0.94);
+  --glass-fill-clear: rgba(18, 18, 22, 0.58);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-highlight: rgba(255, 255, 255, 0.38);
+  --glass-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03) 28%, rgba(255, 255, 255, 0) 52%);
 
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -50,7 +60,12 @@ html {
 }
 
 body {
-  background: var(--bg-primary);
+  background-color: var(--bg-primary);
+  background-image:
+    radial-gradient(ellipse 46% 40% at 0% 0%, rgba(201, 168, 76, 0.32), transparent 62%),
+    radial-gradient(ellipse 40% 36% at 100% 4%, rgba(110, 160, 255, 0.26), transparent 58%),
+    radial-gradient(ellipse 34% 30% at 100% 82%, rgba(22, 199, 132, 0.16), transparent 55%),
+    radial-gradient(ellipse 28% 26% at 0% 74%, rgba(150, 120, 255, 0.12), transparent 52%);
   color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: 14px;
@@ -94,10 +109,27 @@ button {
   align-items: center;
   justify-content: space-between;
   padding: 0 var(--space-md);
-  background: rgba(13, 13, 13, 0.95);
-  border-bottom: 1px solid var(--border-color);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: transparent;
+  border-bottom: none;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: rgba(14, 14, 16, 0.97);
+  background-image: var(--glass-sheen);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.header > * {
+  position: relative;
+  z-index: 1;
 }
 
 .logo {
@@ -110,11 +142,13 @@ button {
 .lang-switch {
   font-size: 12px;
   font-weight: 600;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   padding: 5px 10px;
-  border: 1px solid var(--border-color);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-sm);
-  transition: all 0.2s;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: background 0.2s, border-color 0.2s;
 }
 
 .lang-switch:active {
@@ -168,8 +202,10 @@ button {
   left: 0;
   right: 0;
   z-index: 99;
-  background: var(--bg-secondary);
-  border-bottom: 1px solid var(--border-color);
+  background-color: rgba(14, 14, 16, 0.98);
+  background-image: var(--glass-sheen);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 16px 40px rgba(0, 0, 0, 0.45);
   padding: var(--space-sm) 0;
   transform: translateY(-110%);
   opacity: 0;
@@ -228,8 +264,13 @@ button {
    Page Banner / Hero
    ============================================ */
 .page-banner {
+  position: relative;
+  isolation: isolate;
   padding: var(--space-xl) var(--space-md) var(--space-md);
-  border-bottom: 1px solid var(--border-color);
+  background-color: var(--glass-fill);
+  background-image: var(--glass-sheen);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
 }
 
 .page-banner h1 {
@@ -237,11 +278,12 @@ button {
   font-weight: 700;
   letter-spacing: -0.4px;
   margin-bottom: var(--space-xs);
+  color: var(--text-primary);
 }
 
 .page-banner p {
   font-size: 13px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 /* ============================================
@@ -274,18 +316,20 @@ main {
 }
 
 .article-card {
+  position: relative;
   display: block;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
+  background-color: var(--glass-fill);
+  background-image: var(--glass-sheen);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), inset 3px 0 0 rgba(22, 199, 132, 0.55), var(--glass-shadow);
   overflow: hidden;
   margin-bottom: var(--space-md);
-  transition: border-color 0.2s, background 0.2s;
+  transition: border-color 0.2s, background-color 0.2s;
 }
 
 .article-card:active {
-  background: var(--bg-card-hover);
-  border-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
 }
 
 /* Grid-style (Japanese version) */
@@ -323,6 +367,7 @@ main {
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  font-variant-numeric: tabular-nums;
 }
 
 .article-meta {
@@ -352,15 +397,15 @@ main {
   font-size: 26px;
 }
 
-.stock-bg {
+.article-thumb.stock-bg {
   background: linear-gradient(135deg, rgba(22, 199, 132, 0.12), rgba(22, 199, 132, 0.04));
 }
 
-.economy-bg {
+.article-thumb.economy-bg {
   background: linear-gradient(135deg, rgba(255, 180, 0, 0.12), rgba(255, 180, 0, 0.04));
 }
 
-.company-bg {
+.article-thumb.company-bg {
   background: linear-gradient(135deg, rgba(100, 160, 255, 0.12), rgba(100, 160, 255, 0.04));
 }
 
@@ -533,21 +578,37 @@ main {
 
 .post-body li {
   margin-bottom: var(--space-xs);
-  color: var(--text-secondary);
+  color: #E6E6E6;
   font-size: 14px;
   line-height: 1.7;
+  font-variant-numeric: tabular-nums;
+}
+
+.post-body li strong {
+  color: var(--text-primary);
+}
+
+.post-body > ul,
+.static-page ul {
+  background-color: rgba(12, 12, 14, 0.94);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px 12px 28px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), var(--glass-shadow);
 }
 
 .back-btn {
   display: inline-block;
   margin-top: var(--space-2xl);
   padding: 10px 20px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-color);
+  background-color: rgba(20, 20, 24, 0.9);
+  background-image: var(--glass-sheen);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-sm);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
   font-size: 13px;
-  color: var(--text-secondary);
-  transition: all 0.2s;
+  color: var(--text-primary);
+  transition: border-color 0.2s;
 }
 
 .back-btn:active {
@@ -558,7 +619,25 @@ main {
    Home Page
    ============================================ */
 .hero {
-  padding: var(--space-2xl) var(--space-md) var(--space-xl);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 12px 12px 4px;
+  padding: 28px 20px 24px;
+  border-radius: 22px;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background-color: var(--glass-fill);
+  background-image: var(--glass-sheen);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
 }
 
 .hero-label {
@@ -578,10 +657,18 @@ main {
   margin-bottom: var(--space-sm);
 }
 
+.hero h1,
+.hero p,
+.hero-label {
+  position: relative;
+  z-index: 1;
+}
+
 .hero p {
   font-size: 14px;
   color: var(--text-secondary);
   line-height: 1.7;
+  font-variant-numeric: tabular-nums;
 }
 
 .section-header {
@@ -609,9 +696,9 @@ main {
 
 .section-divider {
   height: 8px;
-  background: var(--bg-secondary);
-  border-top: 1px solid var(--border-color);
-  border-bottom: 1px solid var(--border-color);
+  background: transparent;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 /* ============================================
@@ -648,8 +735,10 @@ main {
    Footer
    ============================================ */
 .footer {
-  background: var(--bg-secondary);
-  border-top: 1px solid var(--border-color);
+  background-color: rgba(14, 14, 16, 0.94);
+  background-image: var(--glass-sheen);
+  border-top: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
   padding: var(--space-xl) var(--space-md) var(--space-2xl);
   margin-top: var(--space-2xl);
 }
@@ -708,8 +797,10 @@ main {
   left: 0;
   right: 0;
   z-index: 200;
-  background: var(--bg-secondary);
-  border-top: 1px solid var(--border-color);
+  background-color: rgba(14, 14, 16, 0.97);
+  background-image: var(--glass-sheen);
+  border-top: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 -8px 24px rgba(0, 0, 0, 0.35);
   padding: var(--space-md);
   transform: translateY(100%);
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -827,9 +918,11 @@ main {
 .form-group textarea,
 .form-group select {
   width: 100%;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
+  background-color: rgba(16, 16, 18, 0.94);
+  background-image: var(--glass-sheen);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-sm);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
   padding: 10px 12px;
   color: var(--text-primary);
   font-family: var(--font-sans);
@@ -968,4 +1061,194 @@ main {
 /* Japanese pages only. body and form controls use var(--font-sans); :root still applies on ko. */
 :lang(ja) {
   --font-sans: -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', 'YuGothic', 'Meiryo', 'Segoe UI', Arial, sans-serif;
+}
+
+/* ============================================
+   Liquid glass
+   Shared by every page that links css/style.css, including daily news
+   edited into HTML. News summaries keep either class "insight-card" or
+   the inline marker border:1px solid var(--border). Long news lists and
+   tables are opaque panels: no per-row backdrop-filter.
+   ============================================ */
+.liquid-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+.insight-card,
+[style*="border:1px solid var(--border)"] {
+  background-color: var(--glass-fill);
+  background-image: var(--glass-sheen);
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 16px !important;
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #141416;
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), var(--glass-shadow);
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #E8E8E8;
+  background: transparent;
+}
+
+th {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header::before {
+    background-color: rgba(14, 14, 16, 0.78);
+    -webkit-backdrop-filter: blur(18px) saturate(1.7);
+    backdrop-filter: blur(18px) saturate(1.7);
+  }
+
+  .mobile-nav.open {
+    background-color: rgba(14, 14, 16, 0.82);
+    -webkit-backdrop-filter: blur(12px) saturate(1.5);
+    backdrop-filter: blur(12px) saturate(1.5);
+  }
+
+  .cookie-banner.show {
+    background-color: rgba(14, 14, 16, 0.86);
+    -webkit-backdrop-filter: blur(12px) saturate(1.45);
+    backdrop-filter: blur(12px) saturate(1.45);
+  }
+
+  @media (min-width: 768px) {
+    .hero::before,
+    .page-banner,
+    .article-card,
+    .insight-card,
+    [style*="border:1px solid var(--border)"] {
+      background-color: var(--glass-fill-clear);
+      -webkit-backdrop-filter: blur(14px) saturate(1.6);
+      backdrop-filter: blur(14px) saturate(1.6);
+    }
+
+    body {
+      background-attachment: fixed;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .header::before,
+    .mobile-nav.open,
+    .cookie-banner.show {
+      background-color: rgba(14, 14, 16, 0.9);
+      -webkit-backdrop-filter: blur(8px) saturate(1.35);
+      backdrop-filter: blur(8px) saturate(1.35);
+    }
+
+    .hero::before,
+    .page-banner,
+    .article-card,
+    .insight-card,
+    [style*="border:1px solid var(--border)"],
+    .post-body > ul,
+    .static-page ul,
+    table,
+    tr,
+    td,
+    th {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header::before,
+  .mobile-nav,
+  .hero::before,
+  .page-banner,
+  .article-card,
+  .insight-card,
+  [style*="border:1px solid var(--border)"],
+  .cookie-banner,
+  .footer {
+    background-color: #16161a;
+    background-image: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .header::before,
+  .mobile-nav,
+  .mobile-nav.open,
+  .hero::before,
+  .page-banner,
+  .article-card,
+  .insight-card,
+  [style*="border:1px solid var(--border)"],
+  .cookie-banner,
+  .cookie-banner.show,
+  .footer,
+  .post-body > ul,
+  .static-page ul,
+  table {
+    background-color: #16161a !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    filter: none !important;
+  }
+}
+
+@media (min-width: 900px) and (prefers-reduced-transparency: no-preference) {
+  /* Refraction stays on the hero plate only. The header is a thin fixed bar;
+     displacing it reads as a warped edge. Nav and cards stay on blur alone. */
+  html.liquid-refract .hero::before {
+    filter: url("#liquid-refraction");
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-on-scroll,
+  .stagger-children > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
