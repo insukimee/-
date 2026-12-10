@@ -1186,7 +1186,7 @@ def render_sw():
              "./manifest.webmanifest", "./manifest.ja.webmanifest"]
     precache = ",\n  ".join(f'"{u}"' for u in shell)
     return f"""/* MarketInsight service worker */
-const CACHE = "mi-cache-v3";
+const CACHE = "mi-cache-v4";
 const SHELL = [
   {precache}
 ];
