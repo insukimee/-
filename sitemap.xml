@@ -242,6 +242,22 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://insukimee.github.io/-/ja/post-ionq.html"/>
   </url>
   <url>
+    <loc>https://insukimee.github.io/-/ko/post-ant.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://insukimee.github.io/-/ko/post-ant.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://insukimee.github.io/-/ja/post-ant.html"/>
+  </url>
+  <url>
+    <loc>https://insukimee.github.io/-/ja/post-ant.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://insukimee.github.io/-/ko/post-ant.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://insukimee.github.io/-/ja/post-ant.html"/>
+  </url>
+  <url>
     <loc>https://insukimee.github.io/-/ko/post-ibm.html</loc>
     <lastmod>2026-06-16</lastmod>
     <changefreq>weekly</changefreq>
