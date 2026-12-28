@@ -13,7 +13,7 @@
 ├── js/main.js              # 햄버거 내비, 쿠키 배너, 스크롤 애니메이션
 ├── ko/                     # 한국어 버전 (생성됨)
 │   ├── index.html / stock-analysis.html / economy-trends.html
-│   ├── post-<ticker>.html  # 종목별 분석 페이지 23개
+│   ├── post-<ticker>.html  # 종목별 분석 페이지 24개
 │   └── about.html / contact.html / privacy-policy.html / terms.html
 └── ja/                     # 일본어 버전 (동일 구조, 생성됨)
 ```
